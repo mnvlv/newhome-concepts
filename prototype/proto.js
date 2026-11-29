@@ -653,6 +653,7 @@
       if (!fav) renderCart(); else renderFav();
     }
     window.addEventListener('hashchange', show);
+    document.addEventListener('nh:cart', show); // корзину изменил ассистент
 
     function lineHTML(p, l) {
       var fab = l.fabric ? fabricById(l.fabric) : null, opts = [];
@@ -770,6 +771,10 @@
     if (!e.target.closest('.cookie-open')) return;
     cookieBar().querySelector('[data-ck]').focus();
   });
+
+  // Общий доступ для окна ассистента (assistant.js): те же товары, ткани, корзина и миниатюры
+  window.NH = { PRODUCTS: PRODUCTS, FABRICS: FABRICS, WOODS: WOODS, COUNTRY: COUNTRY, store: store, thumb: thumb, toast: toast,
+    fabricById: fabricById, plural: plural, mem: function () { return mem; }, save: save };
 
   function plural(n, f) { var a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]; }
 })();
