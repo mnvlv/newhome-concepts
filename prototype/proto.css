@@ -86,6 +86,19 @@ html:has(body[data-page="home"])::-webkit-scrollbar { display: none; }
   .burger .panel details[open] { padding-bottom: 10px; }
   .burger .panel > a { display: block; padding: 14px 0; font-size: 15px; text-decoration: none; }
 }
+/* Переключатель языка RU | EN в верхней панели (как на рабочем сайте). Отделён от контактов тонкой чертой; текущий язык
+   подчёркнут ореховой линией, второй получает то же подчёркивание при наведении, что и остальные ссылки панели. */
+.util .lang { display: inline-flex; align-items: center; gap: 12px; padding-left: 22px; border-left: 1px solid var(--line-strong);
+  line-height: 1; font-size: 12px; font-weight: 500; letter-spacing: .12em; }
+.util .lang a { color: var(--ink-soft); padding-block: 3px; }
+.lang .lang-on { color: var(--brown); padding-block: 3px; cursor: default;
+  background: linear-gradient(var(--walnut), var(--walnut)) no-repeat 0 100% / 100% 1px; }
+.lang a:focus-visible { outline: 2px solid var(--walnut); outline-offset: 3px; }
+/* В мобильном меню верхней панели нет: переключатель стоит последним пунктом, ссылка без подчёркивания */
+.burger .panel .lang-panel { display: flex; gap: 22px; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 14px; font-weight: 500; letter-spacing: .12em; }
+.burger .panel .lang-panel a { display: inline; padding: 3px 0; color: var(--ink-soft); text-decoration: none; }
+
 @media (max-width: 560px) {
   .util { display: none; }
   .bar .logo img { height: 24px; }

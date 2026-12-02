@@ -13,6 +13,9 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var variant = document.body.getAttribute('data-variant');
+  // Английские страницы прототипа (<html lang="en">): подписи на английском
+  var EN = html.lang === 'en';
+  function tr(ru, en) { return EN ? en : ru; }
 
   // Переключатель в плашке концепта
   var note = document.querySelector('.concept-note');
@@ -21,10 +24,10 @@
     if (on) q = q ? q + '&static' : '?static';
     var t = document.createElement('a');
     t.href = location.pathname + q + location.hash;
-    t.textContent = on ? 'Выключить анимацию' : 'Включить анимацию';
+    t.textContent = on ? tr('Выключить анимацию', 'Turn animation off') : tr('Включить анимацию', 'Turn animation on');
     note.appendChild(document.createElement('br'));
     note.appendChild(t);
-    if (on && reduce) note.appendChild(document.createTextNode(' (в системе включено «уменьшить движение», поэтому анимации отключены)'));
+    if (on && reduce) note.appendChild(document.createTextNode(tr(' (в системе включено «уменьшить движение», поэтому анимации отключены)', ' (reduced motion is on in your system settings, so animation is off)')));
   }
   if (!on || reduce) return;
 
@@ -354,10 +357,10 @@
     if (photo && h2) {
       var dir = (photo.currentSrc || photo.src).replace(/[^\/]*$/, '');
       var STEPS = [
-        ['materials-plan.jpg', 'Планировка', 'Замер и решение по зонам: где жить, где хранить, где принимать гостей.'],
-        ['materials.jpg', 'Материалы', 'Ткань, дерево и камень в руках, а не на экране.'],
-        ['craftsman.jpg', 'Мебель', 'Готовая или по размерам проекта, по утверждённому образцу.'],
-        ['interior-arches.jpg', 'Дом', 'Привозим, собираем и принимаем вместе с вами.']
+        ['materials-plan.jpg', tr('Планировка', 'Layout'), tr('Замер и решение по зонам: где жить, где хранить, где принимать гостей.', 'Measurements and zoning: where to live, where to store, where to receive guests.')],
+        ['materials.jpg', tr('Материалы', 'Materials'), tr('Ткань, дерево и камень в руках, а не на экране.', 'Fabric, wood and stone in your hands, not on a screen.')],
+        ['craftsman.jpg', tr('Мебель', 'Furniture'), tr('Готовая или по размерам проекта, по утверждённому образцу.', 'Ready-made or made to the project’s dimensions, to an approved sample.')],
+        ['interior-arches.jpg', tr('Дом', 'Home'), tr('Привозим, собираем и принимаем вместе с вами.', 'We deliver, assemble and check everything together with you.')]
       ];
       var scene = el('div', 'm-story m-scene');
       var stage = el('div', 'm-story-stage');
@@ -615,9 +618,9 @@
     dlg.setAttribute('aria-labelledby', 'm-qv-t');
     dlg.innerHTML = '<div class="m-qv-scrim"></div><div class="m-qv-sheet"><div class="m-qv-slot"></div>' +
       '<div class="m-qv-info"><h3 id="m-qv-t"></h3><p class="m-qv-meta"></p>' +
-      '<p class="m-qv-text">Размер, ткань и оттенок дерева подбираем под ваш интерьер. До оплаты покажем образцы и согласуем цену и срок.</p>' +
-      '<a class="link-cta" href="#contact">Запросить расчёт</a></div>' +
-      '<button class="m-qv-close" type="button">Закрыть</button></div>';
+      '<p class="m-qv-text">' + tr('Размер, ткань и оттенок дерева подбираем под ваш интерьер. До оплаты покажем образцы и согласуем цену и срок.', 'Size, fabric and wood tone are chosen to suit your interior. Before payment we show samples and agree the price and lead time.') + '</p>' +
+      '<a class="link-cta" href="#contact">' + tr('Запросить расчёт', 'Request a quote') + '</a></div>' +
+      '<button class="m-qv-close" type="button">' + tr('Закрыть', 'Close') + '</button></div>';
     document.body.appendChild(dlg);
     var scrim = dlg.querySelector('.m-qv-scrim'), sheet = dlg.querySelector('.m-qv-sheet');
     var slot = dlg.querySelector('.m-qv-slot'), info = dlg.querySelector('.m-qv-info');
@@ -691,7 +694,7 @@
       var ph = card.querySelector('.ph');
       ph.setAttribute('role', 'button');
       ph.setAttribute('tabindex', '0');
-      ph.setAttribute('aria-label', 'Подробнее: ' + card.querySelector('h3').textContent);
+      ph.setAttribute('aria-label', tr('Подробнее: ', 'More about: ') + card.querySelector('h3').textContent);
       ph.addEventListener('click', function () { open(card); });
       ph.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); }

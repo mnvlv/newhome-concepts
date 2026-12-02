@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basket and favourites — New Home Concept</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="alternate" hreflang="ru" href="../cart.html">
+<link rel="alternate" hreflang="en" href="cart.html">
+<link rel="icon" href="../../brand/logo/svg/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css?v=0.2.14">
+<link rel="stylesheet" href="../proto.css?v=0.2.14">
+<link rel="stylesheet" href="../assistant.css?v=0.2.14">
+</head>
+<body data-page="cart">
+<a class="skip" href="#main">Skip to content</a>
+<div data-header></div>
+
+<main id="main" class="wrap">
+  <nav class="tabs" aria-label="Lists">
+    <a href="cart.html" data-tab="cart">Basket<sup data-n="cart"></sup></a>
+    <a href="cart.html#fav" data-tab="fav">Favourites<sup data-n="fav"></sup></a>
+  </nav>
+
+  <div id="pane-cart" class="cart">
+    <div class="lines" id="lines"></div>
+    <aside class="side" id="cart-side" aria-labelledby="cart-h">
+      <h2 id="cart-h">Request a quote</h2>
+      <p class="lead">Your request contains <span id="cart-sum"></span>. A manager will send you the price and lead time for each item; there is nothing to pay on the site.</p>
+      <form class="form" action="#" novalidate data-cart>
+        <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <details class="extra">
+          <summary>Add a comment</summary>
+          <div class="inner"><label class="field"><span>Comment</span><textarea name="msg" rows="3" placeholder="Size, timing, delivery address"></textarea></label></div>
+        </details>
+        <label class="consent"><input type="checkbox" name="consent"><span>I give my <a href="consent.html" target="_blank">consent to the processing of personal data</a>. How we store it is described in our <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
+        <p class="form-err" role="alert" style="color:#8A3B22;font-size:14px;margin:0"></p>
+        <button class="btn" type="submit">Send request</button>
+        <p class="form-done" role="status">Your request has been sent. A manager will contact you within one working day.</p>
+      </form>
+    </aside>
+  </div>
+
+  <div id="pane-fav" class="cart" hidden>
+    <div>
+      <p class="lead" id="fav-shared" hidden style="margin:10px 0 18px">This list has been shared with you. You can save it for yourself or add it straight to your basket.</p>
+      <div class="lines" id="fav-lines"></div>
+    </div>
+    <aside class="side" id="fav-side" aria-labelledby="fav-h">
+      <h2 id="fav-h">Favourites</h2>
+      <p class="lead">The list is stored in this browser, no registration needed. Send the link to your designer or family to choose together.</p>
+      <div class="share">
+        <button class="btn" type="button" id="fav-copy">Copy link</button>
+        <button class="btn ghost" type="button" id="fav-tocart">Add all to basket</button>
+        <button class="btn ghost" type="button" id="fav-keep">Save for myself</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div data-footer></div>
+
+<p class="concept-note proto-note">Prototype of the request basket and favourites. Data is stored only in this browser.</p>
+<script src="../proto.js?v=0.2.14"></script>
+<script src="../assistant.js?v=0.2.14"></script>
+<script src="../../assets/smooth.js?v=0.2.14"></script>
+</body>
+</html>

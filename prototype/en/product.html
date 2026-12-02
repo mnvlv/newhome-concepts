@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product page — New Home Concept</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="alternate" hreflang="ru" href="../product.html">
+<link rel="alternate" hreflang="en" href="product.html">
+<link rel="icon" href="../../brand/logo/svg/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css?v=0.2.14">
+<link rel="stylesheet" href="../proto.css?v=0.2.14">
+<link rel="stylesheet" href="../assistant.css?v=0.2.14">
+</head>
+<body data-page="product">
+<a class="skip" href="#main">Skip to content</a>
+<div data-header></div>
+
+<main id="main" class="wrap">
+  <nav class="crumbs" aria-label="You are here"><a href="index.html">Home</a> / <a href="index.html#catalog">Catalogue</a> / <a id="p-cat" href="index.html#catalog"></a> / <span id="p-crumb" aria-current="page"></span></nav>
+
+  <div class="pdp">
+    <div>
+      <div class="stage">
+        <canvas id="p-canvas" role="img" aria-label="Product photo in the selected fabric"></canvas>
+        <canvas id="p-prev" aria-hidden="true" style="visibility:hidden"></canvas>
+        <div class="overlay" aria-hidden="true"></div>
+        <div class="sample" hidden><canvas></canvas><span></span></div>
+      </div>
+      <p class="viz-note" id="p-viz" hidden>Colours on screen are approximate; please check the shade against the fabric sample.</p>
+      <div class="thumbs" id="p-thumbs"></div>
+    </div>
+
+    <div>
+      <h1 id="p-name"></h1>
+      <p class="meta" id="p-meta"></p>
+      <p class="price">Price on request<small>We will send a quote with the price and lead time for your chosen fabric and size. Delivery, customs and assembly are included</small></p>
+
+      <div class="opt" id="p-fabric-opt">
+        <div class="opt-h"><b>Fabric</b><span id="p-fab-name"></span></div>
+        <div class="swatches" id="p-fabrics" role="group" aria-label="Fabric"></div>
+        <p class="mode" id="p-mode"></p>
+      </div>
+      <div class="opt" id="p-wood-opt">
+        <div class="opt-h"><b>Wood</b></div>
+        <div class="chipset" id="p-woods" role="group" aria-label="Wood"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="button" id="p-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>Add to basket</button>
+        <button class="btn ghost" type="button" id="p-fav" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg><span>Add to favourites</span></button>
+      </div>
+      <a class="custom" href="index.html#contact">I would like this in my own size</a>
+
+      <dl class="specs">
+        <div><dt>Dimensions</dt><dd id="p-size"></dd></div>
+        <div id="p-base-row"><dt>Base</dt><dd id="p-base"></dd></div>
+        <div><dt>Country of manufacture</dt><dd id="p-country"></dd></div>
+        <div><dt>Lead time</dt><dd id="p-term"></dd></div>
+        <div><dt>Samples</dt><dd>We bring fabric and wood samples before you pay</dd></div>
+      </dl>
+    </div>
+  </div>
+</main>
+
+<div data-footer></div>
+
+<p class="concept-note proto-note">Product page prototype. Mask-based recolouring works for every upholstered model that has a photo: the <a href="product.html?id=armchair">armchair</a>, the <a href="product.html?id=sofa">sofa with rounded lines</a>, the <a href="product.html?id=sofa3">three-seater</a> and the <a href="product.html?id=modular">modular sofa</a>. There is no photo of the bed yet, so its fabric is shown as a sample.</p>
+<script src="../proto.js?v=0.2.14"></script>
+<script src="../assistant.js?v=0.2.14"></script>
+<script src="../../assets/smooth.js?v=0.2.14"></script>
+</body>
+</html>
