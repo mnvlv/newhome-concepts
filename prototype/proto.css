@@ -522,3 +522,51 @@ html:has(body[data-page="home"])::-webkit-scrollbar { display: none; }
 .who .chips { display: contents; }
 .who .who-l { order: -2; font-size: 15px; opacity: .8; margin-right: 4px; }
 .who label.on { order: -1; }
+
+/* Страницы «Вопросы и ответы» и «О компании» (перенесены из site/src/styles/site.css, 03.12.2026) */
+/* ——— Вопросы и ответы (/faq) ——— */
+.faq-lead { color: var(--ink-soft); font-size: 17px; margin-top: 16px; max-width: 56ch; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq section > h2 + .faq-item { border-top: 1px solid var(--line-strong); }
+.faq-item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 24px; gap: 16px; align-items: baseline;
+  padding: 18px 0; font: 400 22px/1.3 var(--serif); }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font: 300 24px/1 var(--sans); color: var(--walnut); text-align: right; transition: transform .25s; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:hover { color: var(--walnut); }
+.faq-item summary:focus-visible { outline: 2px solid var(--walnut); outline-offset: 4px; }
+.faq-answer { padding: 0 40px 20px 0; color: var(--ink-soft); }
+.faq-ask { margin-top: 56px; padding: 28px 32px 30px; background: var(--limestone); }
+.faq-ask h2 { margin-top: 0; }
+.faq-ask-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 18px 0 14px !important; }
+.faq-ask-act .btn { color: var(--cream); text-decoration: none; }
+@media (max-width: 600px) {
+  .faq-item summary { font-size: 20px; }
+  .faq-answer { padding-right: 0; }
+  .faq-ask { padding: 22px 20px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .faq-item summary::after { transition: none; } }
+
+/* ——— О компании (/about) ——— */
+.about-intro .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(36px, 6vw, 96px); align-items: center; }
+.about-intro h1 { font: 400 clamp(44px, 6vw, 84px)/1 var(--serif); }
+.about-lead { font: 400 clamp(22px, 2.2vw, 28px)/1.35 var(--serif); margin-top: 24px; max-width: 34ch; }
+.about-intro img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.about-facts { margin-top: 36px; border-top: 1px solid var(--line-strong); }
+.about-facts div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.about-facts dt { color: var(--ink-soft); font-size: 14px; }
+.about-facts dd { margin: 0; font-size: 16px; }
+.about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); margin-top: 28px; }
+.about-cols p { color: var(--ink-soft); font-size: 16px; line-height: 1.7; max-width: 58ch; }
+.about-cols h3 { font: 400 28px/1.2 var(--serif); margin-bottom: 10px; }
+.about-for .link-cta { margin-top: 32px; }
+.geo .lead { max-width: 62ch; }
+.about-mission { color: var(--ink-soft); font-size: 16px; margin-top: 16px; max-width: 40ch; }
+.about-act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px; }
+.about-act .btn { color: var(--cream); text-decoration: none; }
+@media (max-width: 900px) {
+  .about-intro .wrap, .about-cols { grid-template-columns: 1fr; }
+  .about-intro img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 560px) { .about-facts div { grid-template-columns: 1fr; gap: 2px; } }
+.about-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 26px; }

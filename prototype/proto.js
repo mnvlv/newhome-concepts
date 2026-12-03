@@ -51,6 +51,7 @@
       capsule: 'Капсула для гостиной',
       company: 'Компания',
       about: 'О компании',
+      faq: 'Вопросы и ответы',
       partners: 'Дизайнерам и архитекторам',
       geo: 'Производство и доставка',
       projects: 'Проекты',
@@ -146,6 +147,7 @@
       capsule: 'Living room capsule',
       company: 'Company',
       about: 'About us',
+      faq: 'Questions and answers',
       partners: 'For designers and architects',
       geo: 'Production and delivery',
       projects: 'Projects',
@@ -402,7 +404,7 @@
     return '<div class="wrap"><div class="cols">' +
       '<div><img src="' + LOGO + 'logo-horizontal-cream.svg" alt="New Home Concept"><p style="color:var(--soft);font-size:14px;margin-top:16px;max-width:30ch">' + t.tagline + '</p></div>' +
       '<div><strong>' + t.fCatalog + '</strong>' + cats + '<a href="index.html#capsule">' + t.capsule + '</a></div>' +
-      '<div><strong>' + t.company + '</strong><a href="index.html#about">' + t.about + '</a><a href="index.html#partners">' + t.partners + '</a><a href="index.html#geo">' + t.geo + '</a><a href="index.html#contact">' + t.projects + '</a></div>' +
+      '<div><strong>' + t.company + '</strong><a href="about.html">' + t.about + '</a><a href="faq.html">' + t.faq + '</a><a href="index.html#partners">' + t.partners + '</a><a href="index.html#geo">' + t.geo + '</a><a href="index.html#contact">' + t.projects + '</a></div>' +
       '<div><strong>' + t.contacts + '</strong><a href="tel:+70000000000">+7 (000) 000-00-00</a><a href="mailto:info@newhome.example">info@newhome.example</a><a href="#">Telegram</a><a href="#">WhatsApp</a><a href="https://2gis.ru/moscow" target="_blank" rel="noopener">' + t.city + '</a></div>' +
       '</div><div class="legal"><span>' + t.legal + '</span>' +
       '<span><a href="privacy.html">' + t.privacy + '</a> · <a href="consent.html">' + t.consent + '</a> · <a href="cookies.html">' + t.cookies + '</a> · <button type="button" class="cookie-open">' + t.cookieSettings + '</button></span></div></div>';
